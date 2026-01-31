@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: BillFlow
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/billflow}
+  main:
+    allow-bean-definition-overriding: true
+
+jwt:
+  secret: ${JWT_SECRET:SGVsbG9Xb3JsZEhlbGxvV29ybGRIZWxsb1dvcmxkSGVsbG9Xb3JsZEhlbGxvV29ybGRIZWxsb1dvcmxk} # Base64 encoded default for dev
+  expiry: 3600000 # 1 hour
+
+razorpay:
+  key: rzp_test_S7pkUdWg8QYrB3
+  secret: 0Vmf7GHmBBgdQmPCj8Vq34nu
+
+mail:
+  username: ${MAIL_USER:mock_user}
+  password: ${MAIL_PASS:mock_pass}
+  host: smtp.gmail.com
+  port: 587
+  properties:
+    mail:
+      smtp:
+        auth: true
+        starttls:
+          enable: true
+
+logging:
+  level:
+    root: INFO
+    com.billflow: DEBUG
